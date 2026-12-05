@@ -1,0 +1,11 @@
+# Raw dataset: never commit (GitHub blocks files over 100 MB)
+data/*
+!data/sample_reviews.csv
+*.sqlite
+Reviews.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/

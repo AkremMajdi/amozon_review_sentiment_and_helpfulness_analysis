@@ -1,0 +1,9 @@
+# App dependencies (kagglehub is only needed to run build_artifacts.py locally)
+streamlit
+pandas
+numpy
+plotly
+joblib
+# IMPORTANT: pin to the exact version printed at the end of build_artifacts.py,
+# e.g. scikit-learn==1.x.y, otherwise the saved model may fail to load.
+scikit-learn
