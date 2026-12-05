@@ -328,7 +328,10 @@ def render_exploratory_training(df: pd.DataFrame) -> None:
     """Optional: train a throw-away model on whatever data is currently loaded."""
     with st.expander("Advanced: train an exploratory model on the loaded data"):
         st.caption("Trains on the data currently loaded in the sidebar (random split, no threshold tuning). Use the pre-trained model above for the reported results.")
-        upper = min(50_000, max(5_000, len(df)))
+        if len(df) < 10_000:
+            st.info("Too few reviews are loaded for exploratory training. Upload the full Reviews.csv in the sidebar to enable it.")
+            return
+        upper = (min(50_000, len(df)) // 5_000) * 5_000
         max_rows = st.slider("Maximum training rows", 5_000, upper, min(25_000, upper), step=5_000)
         if st.button("Train exploratory model"):
             st.session_state["train_model"] = True
